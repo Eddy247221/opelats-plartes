@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <title>Redirecting... | Secure Link Protection</title>
+    
+    <!-- Meta Refresh Fallback (5 seconds) -->
+    <noscript>
+        <meta http-equiv="refresh" content="5; url=https://your-destination-url.com">
+    </noscript>
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --bg: #f9fafb;
+            --text: #111827;
+        }
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            padding: 2rem;
+            max-width: 400px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e5e7eb;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        h1 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        p { font-size: 0.875rem; color: #6b7280; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="loading-state" class="container">
+        <div class="loader"></div>
+        <h1>Verifying Connection</h1>
+        <p>Please wait while we secure your session...</p>
+    </div>
+
+    <div id="error-state" class="container hidden">
+        <h1 style="color: #dc2626;">Access Restricted</h1>
+        <p>We could not verify your connection. If you are using a VPN or Proxy, please disable it and try again.</p>
+    </div>
+
+    <script>
+        (function() {
+            const CONFIG = {
+                destination: "https://thushusrtbugthing.com/0/",
+                delay: 1800, // Simulated "security check" delay
+                requireInteraction: true
+            };
+
+            const selectors = {
+                loading: document.getElementById('loading-state'),
+                error: document.getElementById('error-state')
+            };
+
+            // 1. Bot & Analysis Detection
+            function isBot() {
+                const ua = navigator.userAgent.toLowerCase();
+                const signals = [
+                    navigator.webdriver,
+                    !navigator.languages || navigator.languages.length === 0,
+                    window.innerWidth < 100 || window.innerHeight < 100,
+                    /bot|crawler|spider|headless|selenium|puppeteer/i.test(ua)
+                ];
+                return signals.some(s => s === true);
+            }
+
+            // 2. Anti-Debugging Trigger
+            const preventAnalysis = () => {
+                const start = Date.now();
+                debugger;
+                if (Date.now() - start > 100) {
+                    // DevTools is likely open
+                    window.location.href = "about:blank";
+                }
+            };
+
+            // 3. Multi-Method Redirection
+            function performRedirect(url) {
+                const methods = [
+                    () => window.location.replace(url),
+                    () => window.location.href = url,
+                    () => {
+                        const a = document.createElement('a');
+                        a.href = url;
+                        document.body.appendChild(a);
+                        a.click();
+                    }
+                ];
+                
+                // Try methods sequentially if one fails
+                try {
+                    methods[0]();
+                } catch (e) {
+                    methods[1]();
+                }
+            }
+
+            // Initialization logic
+            let hasInteracted = false;
+            if (CONFIG.requireInteraction) {
+                ['mousedown', 'keydown', 'touchstart'].forEach(evt => {
+                    document.addEventListener(evt, () => hasInteracted = true, { once: true });
+                });
+            } else {
+                hasInteracted = true;
+            }
+
+            setTimeout(() => {
+                if (isBot()) {
+                    selectors.loading.classList.add('hidden');
+                    selectors.error.classList.remove('hidden');
+                    return;
+                }
+
+                // Smoothly redirect
+                performRedirect(CONFIG.destination);
+            }, CONFIG.delay);
+
+            // Trigger anti-analysis periodically
+            setInterval(preventAnalysis, 3000);
+        })();
+    </script>
+</body>
+</html>
